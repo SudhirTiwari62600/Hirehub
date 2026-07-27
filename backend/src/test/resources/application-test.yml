@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:hirehub_test;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+
+app:
+  jwt:
+    secret: test-secret-key-for-unit-and-integration-tests-only-not-for-prod
+    expiration-ms: 3600000
+  cors:
+    allowed-origins: http://localhost:3000
+  upload:
+    dir: /tmp/hirehub-test-uploads
